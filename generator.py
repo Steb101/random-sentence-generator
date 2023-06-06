@@ -12,6 +12,7 @@ class Rule:
         return option.generate(grammar)
 
 
+
 class Terminal:
     def __init__(self, value):
         self.value = value
@@ -19,3 +20,27 @@ class Terminal:
     def generate(self, _grammar):
         yield self.value
 
+class Variable:
+    def __init__(self, name):
+        self.name = name
+
+    def generate(self, grammar):
+        for fragment in grammar[self.name].generate(grammar):
+            yield fragment
+
+class Option:
+    def __init__(self, weight, symbols):
+        self.weight = weight
+        self.symbols = symbols
+
+    def generate(self, grammar):
+        for symbol in self.symbols:
+            for fragment in symbol.generate(grammar):
+                yield fragment
+
+class Grammar:
+    def __init__(self, rules):
+        self.rules = rules
+
+    def __getitem__(self, name):
+        return self.rules[name]
